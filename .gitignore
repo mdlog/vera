@@ -1,6 +1,12 @@
-out/
-cache/
-lib/
+# Foundry (root project only — anchored so it does not swallow dashboard/lib or runtime/lib)
+/out/
+/cache/
+/lib/
+/broadcast/
+
+# secrets
 .env
+*.env.local
+
+# node (any package: runtime/, dashboard/)
 node_modules/
-broadcast/
