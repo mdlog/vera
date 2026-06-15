@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERA — DoraHacks submission (copy-paste sheet)</title>
+<style>
+  :root{ --bg:#0b0f14; --panel:#121821; --panel2:#0e141c; --line:#1f2a36; --text:#e7eef3; --muted:#8aa0ad; --accent:#00e5a8; --accent2:#3bdcff; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:32px 18px 80px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 24px}
+  h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .field{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin:12px 0}
+  .label{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .req{color:#ff6b6b;font-size:12px}
+  .val{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+  textarea.val{width:100%;min-height:340px;color:var(--text);resize:vertical;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .row{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+  .row .val{flex:1}
+  button.copy{flex:none;cursor:pointer;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;color:#06231b;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  button.copy:active{transform:translateY(1px)}
+  button.copy.done{background:#2f6f5c;color:#dffaf1}
+  .pill{display:inline-block;background:#10301f;color:var(--accent);border:1px solid #1d5b3f;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+  .note{background:#1a1206;border:1px solid #5a3d12;color:#ffce8a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13.5px}
+  .ok{color:var(--accent)}
+  code{background:#0e141c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+  a{color:var(--accent2)}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>VERA — DoraHacks BUIDL submission</h1>
+  <p class="sub">Copy-paste sheet. Click <b>Copy</b> on any field → paste into the form. Tabs: Profile · Details · Team · Contact.</p>
+
+  <div class="note">⚠️ Two things that block the form: <b>(1)</b> push the repo to GitHub first so the link works · <b>(2)</b> a social link is required (use any of your handles).</div>
+
+  <h2>① Profile tab</h2>
+
+  <div class="field">
+    <div class="label">BUIDL (project) name <span class="req">required</span></div>
+    <div class="row"><div class="val" id="f-name">VERA — The Accountable Trader</div><button class="copy" data-t="f-name">Copy</button></div>
+  </div>
+
+  <div class="field">
+    <div class="label">BUIDL logo <span class="req">480×480, &lt;2MB</span></div>
+    <div class="val">Upload this file:
+docs/images/logo.png
+(full path: /home/mdlog/Project-MDlabs/Dorahacks/mentle/docs/images/logo.png)</div>
+  </div>
+
+  <div class="field">
+    <div class="label">Vision — "the problem this project solves" <span class="req">required</span></div>
+    <div class="row"><div class="val" id="f-vision">AI trading agents all ask you to trust their track record — but records are trivially faked, no one is accountable when an agent fails or cheats, and victims aren't compensated. VERA fixes this on Mantle. It's an autonomous AI trader that commits every decision on-chain BEFORE the outcome (so results can't be back-filled), is automatically slashed by its own on-chain risk mandate the moment it breaks its rules — no human judge — and insures the capital it manages. It turns "trustworthy AI" from a claim into something verifiable: the full slash → recovery lifecycle is live and auditable on Mantle Sepolia.</div><button class="copy" data-t="f-vision">Copy</button></div>
+    <div class="hint">Shorter alt below if the field is small:</div>
+    <div class="row"><div class="val" id="f-vision2">Every AI trading bot asks you to trust its backtest. VERA can't lie — it commits each decision on-chain before the outcome, is auto-slashed by its own risk mandate when it misbehaves, and insures the capital it manages. Verifiable accountability for autonomous agents on Mantle.</div><button class="copy" data-t="f-vision2">Copy</button></div>
+  </div>
+
+  <div class="field">
+    <div class="label">Category <span class="req">required</span></div>
+    <div class="val">Select → <span class="pill">AI / Robotics</span></div>
+  </div>
+
+  <div class="field">
+    <div class="label">Is this BUIDL an AI Agent? <span class="req">required</span></div>
+    <div class="val">Toggle → <span class="pill">Yes ✅</span></div>
+  </div>
+
+  <div class="field">
+    <div class="label">GitHub / Gitlab / Bitbucket</div>
+    <div class="row"><div class="val" id="f-gh">https://github.com/&lt;YOU&gt;/vera-accountable-trader</div><button class="copy" data-t="f-gh">Copy</button></div>
+    <div class="hint">⚠️ Push the repo first, then replace &lt;YOU&gt; with your username.</div>
+  </div>
+
+  <div class="field">
+    <div class="label">Project website (optional)</div>
+    <div class="val">Leave blank (or reuse the GitHub link).</div>
+  </div>
+
+  <div class="field">
+    <div class="label">Demo video (optional, YouTube recommended)</div>
+    <div class="val">Paste your YouTube URL after recording.</div>
+  </div>
+
+  <div class="field">
+    <div class="label">Social link <span class="req">at least one</span></div>
+    <div class="row"><div class="val" id="f-social">https://x.com/&lt;yourhandle&gt;</div><button class="copy" data-t="f-social">Copy</button></div>
+    <div class="hint">Any of your handles works (X, GitHub profile, etc.).</div>
+  </div>
+
+  <h2>② Details tab — paste this whole block (markdown)</h2>
+  <div class="field">
+    <div class="label">Details <span class="req">required</span> — click Copy, paste into the editor</div>
+    <div class="row">
+      <button class="copy" data-t="f-details">Copy all</button>
+    </div>
+    <textarea class="val" id="f-details" readonly>## VERA — The Accountable Trader
+
+**An AI trading agent on Mantle whose edge isn't alpha — it's _verifiable accountability_.**
+
+Every other trading bot asks you to trust its backtest. **VERA can't lie:** it commits each decision **on-chain before it knows the outcome**, is **auto-slashed by its own risk mandate** when it misbehaves, **insures the capital it manages**, and **self-corrects on-chain, in public.** Trust becomes a verifiable, competitive edge. Built on **ProofStake**, an on-chain economic-trust layer for AI agents.
+
+### The problem
+AI trading agents all ask you to trust their track record — but records are trivially faked, no one is accountable when an agent fails or cheats, and victims aren't compensated. *"If this AI is wrong, who pays, and how do I know its track record is real?"*
+
+### All 3 defining features — delivered honestly
+| Feature | How |
+|---|---|
+| **On-chain benchmarking of AI** | Commit-reveal: VERA writes keccak256(decision, nonce) on-chain *before* executing, then reveals. Decisions can't be back-filled → the decision log + realized PnL is a tamper-evident benchmark. |
+| **ERC-8004 identity** | VERA is keyed to its ERC-8004 agentId; the protocol reads & enriches identity (bond, reputation, insurance), not re-mints it. |
+| **Radical transparency** | Every bond, slash, claim, payout, and self-correction emits an auditable event. The dashboard shows the agent get slashed, then recover — in real time. |
+
+### Two mechanisms that make it real
+1. **Commit-reveal trading loop** — reason (Claude Opus) → commit decision hash on-chain → execute on Bybit → reveal → attest outcome. No backfilling winners.
+2. **Risk-mandate auto-slash (the "conscience")** — VERA publishes an objective on-chain RiskMandate (max leverage, position size, allowed assets). A MandateMonitor contract auto-slashes from the agent's own pre-committed rule — no admin, no human judge. Delegators are paid from a solvency-capped InsurancePool; the agent then writes an on-chain post-mortem, amends its mandate, and recovers its reputation.
+
+### ✅ Live & verified on Mantle Sepolia
+The full slash → recovery lifecycle was executed on-chain (14 confirmed txs), publicly verifiable:
+- 🩸 Slash (auto, from the agent's own mandate): https://explorer.sepolia.mantle.xyz/tx/0x2380e4b493ef9d278feddec5653e5305eb9412ccff967b978c5b76d098ad974c
+- 💸 Insurance payout to victim: https://explorer.sepolia.mantle.xyz/tx/0x46592cdd7dde1326952bb5c36c9781e826bd60eacaa73dab1af2b553faf420e8
+- 📈 Reputation recovery: https://explorer.sepolia.mantle.xyz/tx/0x3ba6b1ad3d88a5f3f688ed68096577016fbda7796deafc983e63ef6757929eff
+
+Final on-chain state: scoreOf=1000 (recovered from 0), bondOf=500e18 (50% slashed), currentVersion=2.
+ProofStakeRegistry: 0x6Ca1d8c52b7233c16b8121c2AC5eB6df4aB2D8a6 · explorer: https://explorer.sepolia.mantle.xyz
+
+### What's built — 166 tests passing
+- Smart contracts (7 + interface) — forge test: 34/34, incl. a full-lifecycle integration test.
+- Agent runtime (TypeScript: reasoner, committer, executor, attester, self-correct, orchestrator) — 57/57.
+- Live dashboard (Next.js: leaderboard, decision feed, reputation, slash→recovery timeline, OBS overlay) — 75/75, next build clean.
+
+### Tracks
+Primary: **AI Trading & Strategy.** Cross-cutting: **Blockchain for Good** (accountability/victim protection) + **AI DevTools** (reusable accountable-agent framework).
+
+### Honest scope
+Bybit fill proof is a semi-trusted attestation bridge (zkTLS roadmap); claim resolution is optimistic-escrow + multisig (decentralized jurors roadmap); ERC-8004 is mocked pending the real Mantle registry address. We claim only what's provable on-chain.</textarea>
+  </div>
+
+  <h2>③ Team tab</h2>
+  <div class="field">
+    <div class="label">Team</div>
+    <div class="row"><div class="val" id="f-team">Solo builder.</div><button class="copy" data-t="f-team">Copy</button></div>
+  </div>
+
+  <h2>④ Contact / Track</h2>
+  <div class="field">
+    <div class="label">Primary track</div>
+    <div class="row"><div class="val" id="f-track">AI Trading & Strategy</div><button class="copy" data-t="f-track">Copy</button></div>
+  </div>
+  <div class="field">
+    <div class="label">Contact email</div>
+    <div class="val">Use your own email (the form usually pre-fills your DoraHacks account email).</div>
+  </div>
+
+</div>
+
+<script>
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t);
+    }
+    // fallback for non-secure contexts
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+    return Promise.resolve();
+  }
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const el = document.getElementById(btn.dataset.t);
+      const text = (el.tagName === 'TEXTAREA') ? el.value : el.innerText;
+      copyText(text).then(function(){
+        const old = btn.textContent; btn.textContent = 'Copied ✓'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
