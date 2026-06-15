@@ -42,19 +42,50 @@ export function ReputationChart({ history }: ReputationChartProps) {
           {scoreToPct(last.score)}
         </span>
       </header>
-      <div className="h-48 w-full">
+      <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />
-            <XAxis dataKey="t" stroke="#6b7280" fontSize={11} />
-            <YAxis domain={[0, 1000]} stroke="#6b7280" fontSize={11} />
-            <Tooltip />
+          <LineChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
+            <defs>
+              <linearGradient id="repLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#00e5a8" />
+                <stop offset="100%" stopColor="#3bdcff" />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff12" vertical={false} />
+            <XAxis
+              dataKey="t"
+              stroke="#6b7280"
+              fontSize={11}
+              tickLine={false}
+              axisLine={false}
+              minTickGap={24}
+            />
+            <YAxis
+              domain={[0, 1000]}
+              ticks={[0, 250, 500, 750, 1000]}
+              stroke="#6b7280"
+              fontSize={11}
+              tickLine={false}
+              axisLine={false}
+              width={32}
+            />
+            <Tooltip
+              contentStyle={{
+                background: "#0b0f14",
+                border: "1px solid #ffffff14",
+                borderRadius: 8,
+                fontSize: 12,
+              }}
+              labelStyle={{ color: "#9ca3af" }}
+            />
             <Line
               type="monotone"
               dataKey="score"
-              stroke="#00e5a8"
-              strokeWidth={2}
-              dot={false}
+              stroke="url(#repLine)"
+              strokeWidth={2.5}
+              dot={{ r: 2, fill: "#00e5a8", strokeWidth: 0 }}
+              activeDot={{ r: 4 }}
+              isAnimationActive={false}
             />
           </LineChart>
         </ResponsiveContainer>
