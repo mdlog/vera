@@ -17,8 +17,8 @@ describe("contract ABIs match Plan-1 signatures", () => {
     }
   });
 
-  it("commitDecision selector is keccak256('commitDecision(bytes32,bytes32,uint256)')[0:4]", () => {
-    const sel = toFunctionSelector("commitDecision(bytes32,bytes32,uint256)");
+  it("commitDecision selector is keccak256('commitDecision(uint256,bytes32,uint256)')[0:4]", () => {
+    const sel = toFunctionSelector("commitDecision(uint256,bytes32,uint256)");
     const item = getAbiItem({ abi: decisionLogAbi, name: "commitDecision" });
     expect(toFunctionSelector(item as never)).toBe(sel);
   });

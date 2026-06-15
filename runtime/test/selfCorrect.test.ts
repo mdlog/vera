@@ -4,7 +4,7 @@ import { type Mandate } from "../src/types.js";
 import { FakeLlmClient, FakeWalletClient, FakePublicClient } from "./fakes.js";
 
 const RISK_MANDATE = ("0x" + "11".repeat(20)) as `0x${string}`;
-const AGENT = ("0x" + "a1".repeat(32)) as `0x${string}`;
+const AGENT = 1n;
 
 const currentMandate: Mandate = {
   maxLeverageX: 5n,

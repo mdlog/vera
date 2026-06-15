@@ -10,7 +10,7 @@ import {
 } from "./fakes.js";
 
 const ASSET = ("0x" + "bb".repeat(32)) as `0x${string}`;
-const AGENT = ("0x" + "a1".repeat(32)) as `0x${string}`;
+const AGENT = 1n;
 const DECISION_LOG = ("0x" + "de".repeat(20)) as `0x${string}`;
 const RISK_MANDATE = ("0x" + "11".repeat(20)) as `0x${string}`;
 const ORACLE = ("0x" + "0a".repeat(20)) as `0x${string}`;
@@ -67,7 +67,11 @@ function buildDeps(opts: { violated: boolean; pnlExitPrice: number; scoreOf: big
       logs: [
         {
           address: DECISION_LOG,
-          topics: ["0x" + "00".repeat(32), "0x" + (99).toString(16).padStart(64, "0"), AGENT],
+          topics: [
+            "0x" + "00".repeat(32),
+            "0x" + (99).toString(16).padStart(64, "0"),
+            "0x" + AGENT.toString(16).padStart(64, "0"),
+          ],
           data: "0x",
         },
       ],

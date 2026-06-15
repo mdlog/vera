@@ -59,7 +59,7 @@ export interface AttesterDeps {
  */
 export async function attest(
   deps: AttesterDeps,
-  args: { agentId: `0x${string}`; outcome: OutcomeRecord },
+  args: { agentId: bigint; outcome: OutcomeRecord },
 ): Promise<{ txHash: `0x${string}` }> {
   const txHash = await deps.wallet.writeContract({
     address: deps.reputationOracleAddress,

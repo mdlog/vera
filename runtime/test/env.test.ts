@@ -9,7 +9,7 @@ function baseEnv(): Record<string, string> {
   return {
     MANTLE_RPC_URL: "https://rpc.testnet.mantle.xyz",
     MANTLE_CHAIN_ID: "5003",
-    AGENT_ID: BYTES32,
+    AGENT_ID: "1",
     AGENT_PRIVATE_KEY: PK,
     ANTHROPIC_API_KEY: "sk-ant-test",
     BYBIT_API_KEY: "byk",
@@ -33,7 +33,7 @@ describe("loadConfig", () => {
     const cfg = loadConfig(baseEnv());
     expect(cfg.chain.rpcUrl).toBe("https://rpc.testnet.mantle.xyz");
     expect(cfg.chain.chainId).toBe(5003);
-    expect(cfg.agentId).toBe(BYTES32);
+    expect(cfg.agentId).toBe(1n);
     expect(cfg.trade.symbol).toBe("BTCUSDT");
     expect(cfg.contracts.decisionLog).toBe(ADDR);
     expect(cfg.tickIntervalMs).toBe(60_000); // default

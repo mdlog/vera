@@ -52,7 +52,7 @@ export interface SelfCorrectDeps {
 }
 
 export interface SelfCorrectArgs {
-  agentId: `0x${string}`;
+  agentId: bigint;
   commitId: bigint;
   currentMandate: Mandate;
   /** Score BEFORE this round's outcome, to detect a drop. */

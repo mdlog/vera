@@ -5,7 +5,7 @@ import { Side } from "../src/types.js";
 import { FakeWalletClient, FakePublicClient } from "./fakes.js";
 
 const ORACLE = ("0x" + "0a".repeat(20)) as `0x${string}`;
-const AGENT = ("0x" + "a1".repeat(32)) as `0x${string}`;
+const AGENT = 1n;
 const COMMIT = ("0x" + "cc".repeat(32)) as `0x${string}`;
 
 describe("computeRealizedPnlBps", () => {

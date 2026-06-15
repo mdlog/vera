@@ -66,7 +66,7 @@ function extractCommitId(logs: readonly unknown[], address: `0x${string}`): bigi
 /** Commit a decision on-chain BEFORE execution (anti-backfill). Returns the commitId. */
 export async function commit(
   deps: CommitterDeps,
-  args: { agentId: `0x${string}`; decision: Decision; nonce: `0x${string}`; mandateVersion: bigint },
+  args: { agentId: bigint; decision: Decision; nonce: `0x${string}`; mandateVersion: bigint },
 ): Promise<{ commitHash: `0x${string}`; commitId: bigint; txHash: `0x${string}` }> {
   const commitHash = computeCommitHash(args.decision, args.nonce);
   const txHash = await deps.wallet.writeContract({

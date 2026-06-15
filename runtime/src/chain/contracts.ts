@@ -45,7 +45,7 @@ export const decisionLogAbi = [
     name: "commitDecision",
     stateMutability: "nonpayable",
     inputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       { name: "commitHash", type: "bytes32" },
       { name: "mandateVersion", type: "uint256" },
     ],
@@ -69,7 +69,7 @@ export const decisionLogAbi = [
     stateMutability: "view",
     inputs: [{ name: "commitId", type: "uint256" }],
     outputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       { name: "commitHash", type: "bytes32" },
       { name: "mandateVersion", type: "uint256" },
       { name: "revealed", type: "bool" },
@@ -91,7 +91,7 @@ export const decisionLogAbi = [
     name: "DecisionCommitted",
     inputs: [
       { name: "commitId", type: "uint256", indexed: true },
-      { name: "agentId", type: "bytes32", indexed: true },
+      { name: "agentId", type: "uint256", indexed: true },
       { name: "commitHash", type: "bytes32", indexed: false },
       { name: "mandateVersion", type: "uint256", indexed: false },
     ],
@@ -111,7 +111,7 @@ export const riskMandateAbi = [
     type: "function",
     name: "publishMandate",
     stateMutability: "nonpayable",
-    inputs: [{ name: "agentId", type: "bytes32" }, mandateStructAbiParam],
+    inputs: [{ name: "agentId", type: "uint256" }, mandateStructAbiParam],
     outputs: [{ name: "version", type: "uint256" }],
   },
   {
@@ -119,7 +119,7 @@ export const riskMandateAbi = [
     name: "amendStrategy",
     stateMutability: "nonpayable",
     inputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       mandateStructAbiParam,
       { name: "postmortemURI", type: "string" },
     ],
@@ -129,7 +129,7 @@ export const riskMandateAbi = [
     type: "function",
     name: "currentVersion",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "version", type: "uint256" }],
   },
   {
@@ -137,7 +137,7 @@ export const riskMandateAbi = [
     name: "mandateOf",
     stateMutability: "view",
     inputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       { name: "version", type: "uint256" },
     ],
     outputs: [{ ...mandateStructAbiParam, name: "m" }],
@@ -146,7 +146,7 @@ export const riskMandateAbi = [
     type: "event",
     name: "MandatePublished",
     inputs: [
-      { name: "agentId", type: "bytes32", indexed: true },
+      { name: "agentId", type: "uint256", indexed: true },
       { name: "version", type: "uint256", indexed: false },
     ],
   },
@@ -154,7 +154,7 @@ export const riskMandateAbi = [
     type: "event",
     name: "StrategyAmended",
     inputs: [
-      { name: "agentId", type: "bytes32", indexed: true },
+      { name: "agentId", type: "uint256", indexed: true },
       { name: "newVersion", type: "uint256", indexed: false },
       { name: "postmortemURI", type: "string", indexed: false },
     ],
@@ -167,7 +167,7 @@ export const reputationOracleAbi = [
     name: "recordOutcome",
     stateMutability: "nonpayable",
     inputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       { name: "realizedPnlBps", type: "int256" },
       { name: "weight", type: "uint256" },
       { name: "evidenceHash", type: "bytes32" },
@@ -178,7 +178,7 @@ export const reputationOracleAbi = [
     type: "function",
     name: "scoreOf",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "score", type: "uint256" }],
   },
 ] as const;
@@ -208,14 +208,14 @@ export const bondVaultAbi = [
     type: "function",
     name: "bondOf",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "amount", type: "uint256" }],
   },
   {
     type: "function",
     name: "isLocked",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "locked", type: "bool" }],
   },
 ] as const;
@@ -226,7 +226,7 @@ export const proofStakeRegistryAbi = [
     name: "isEligible",
     stateMutability: "view",
     inputs: [
-      { name: "agentId", type: "bytes32" },
+      { name: "agentId", type: "uint256" },
       { name: "minBond", type: "uint256" },
       { name: "minScore", type: "uint256" },
     ],
@@ -236,7 +236,7 @@ export const proofStakeRegistryAbi = [
     type: "function",
     name: "getAgentProfile",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [
       { name: "bond", type: "uint256" },
       { name: "score", type: "uint256" },
@@ -259,14 +259,14 @@ export const erc8004IdentityAbi = [
     type: "function",
     name: "ownerOf",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "owner", type: "address" }],
   },
   {
     type: "function",
     name: "identityURI",
     stateMutability: "view",
-    inputs: [{ name: "agentId", type: "bytes32" }],
+    inputs: [{ name: "agentId", type: "uint256" }],
     outputs: [{ name: "uri", type: "string" }],
   },
 ] as const;

@@ -17,7 +17,7 @@ export interface RoundClients {
 }
 
 export interface RoundConfig {
-  agentId: `0x${string}`;
+  agentId: bigint;
   trade: {
     symbol: string;
     assetId: `0x${string}`;
@@ -106,7 +106,7 @@ export async function runRound(clients: RoundClients, cfg: RoundConfig): Promise
           type: "function",
           name: "scoreOf",
           stateMutability: "view",
-          inputs: [{ name: "agentId", type: "bytes32" }],
+          inputs: [{ name: "agentId", type: "uint256" }],
           outputs: [{ name: "score", type: "uint256" }],
         },
       ] as const,

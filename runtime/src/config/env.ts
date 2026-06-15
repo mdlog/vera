@@ -9,11 +9,14 @@ const hexPrivKey = z
 const bytes32 = z
   .string()
   .regex(/^0x[0-9a-fA-F]{64}$/, "must be a 32-byte 0x value");
+const uint256Decimal = z
+  .string()
+  .regex(/^[0-9]+$/, "must be a uint256 decimal string (e.g. \"1\")");
 
 const schema = z.object({
   MANTLE_RPC_URL: z.string().url(),
   MANTLE_CHAIN_ID: z.coerce.number().int().positive(),
-  AGENT_ID: bytes32,
+  AGENT_ID: uint256Decimal,
   AGENT_PRIVATE_KEY: hexPrivKey,
   ANTHROPIC_API_KEY: z.string().min(1),
   BYBIT_API_KEY: z.string().min(1),
@@ -34,7 +37,7 @@ const schema = z.object({
 
 export interface VeraConfig {
   chain: { rpcUrl: string; chainId: number };
-  agentId: `0x${string}`;
+  agentId: bigint;
   agentPrivateKey: `0x${string}`;
   anthropicApiKey: string;
   bybit: { apiKey: string; apiSecret: string; baseUrl: string };
@@ -62,7 +65,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   const e = parsed.data;
   return {
     chain: { rpcUrl: e.MANTLE_RPC_URL, chainId: e.MANTLE_CHAIN_ID },
-    agentId: e.AGENT_ID as `0x${string}`,
+    agentId: BigInt(e.AGENT_ID),
     agentPrivateKey: e.AGENT_PRIVATE_KEY as `0x${string}`,
     anthropicApiKey: e.ANTHROPIC_API_KEY,
     bybit: { apiKey: e.BYBIT_API_KEY, apiSecret: e.BYBIT_API_SECRET, baseUrl: e.BYBIT_BASE_URL },

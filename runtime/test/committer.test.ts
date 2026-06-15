@@ -6,7 +6,7 @@ import { Side, type Decision } from "../src/types.js";
 import { FakeWalletClient, FakePublicClient } from "./fakes.js";
 
 const DECISION_LOG = ("0x" + "de".repeat(20)) as `0x${string}`;
-const AGENT = ("0x" + "a1".repeat(32)) as `0x${string}`;
+const AGENT = 1n;
 const NONCE = ("0x" + "5e".repeat(32)) as `0x${string}`;
 const THESIS_HASH = ("0x" + "77".repeat(32)) as `0x${string}`;
 
@@ -59,7 +59,7 @@ describe("commit", () => {
               // keccak of DecisionCommitted(uint256,bytes32,bytes32,uint256)
               "0x" + "00".repeat(32),
               "0x" + (42).toString(16).padStart(64, "0"), // commitId
-              AGENT,
+              "0x" + AGENT.toString(16).padStart(64, "0"), // agentId (uint256)
             ],
             data: "0x",
           },
