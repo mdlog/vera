@@ -66,6 +66,23 @@ The integration test (`test/Integration.t.sol`) **encodes the entire demo as a p
 
 ---
 
+## Live on Mantle Sepolia (chain id 5003)
+
+Deployed and verified on-chain — explorer: **https://explorer.sepolia.mantle.xyz** · deployer `0x32914dF1D5a18c72e4ba32d688A11CF308D8BC5D`
+
+| Contract | Address |
+|---|---|
+| ProofStakeRegistry | `0x6Ca1d8c52b7233c16b8121c2AC5eB6df4aB2D8a6` |
+| BondVault | `0x34180359962793c312AaEC5627369995B1a87EC7` |
+| ReputationOracle | `0xfbd012f7967e323B93000a14eF7E3483bf08cF0e` |
+| InsurancePool | `0x3d0ECfDf0a315a7D38036406a3e837f2453962a8` |
+| DecisionLog | `0xeD9788788928B00fb1303F6161301b6B30aBdc87` |
+| RiskMandate | `0x48f87956781fC62AAe6743E7202005bA9D74311b` |
+| MandateMonitor | `0x30A2da5CB63487e07694cC3579d84d54d4Eb08fF` |
+| ERC8004 Identity (mock) | `0xBf28557E0c5e165a95f6792fe420Ea5Bd245FF72` |
+
+_Verified live: `feeBps()=100`, `InsurancePool.poolBalance()=5000e18` (seeded), agent #1 owned by deployer._
+
 ## Quickstart
 
 ```bash
