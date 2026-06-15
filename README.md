@@ -83,6 +83,9 @@ Deployed and verified on-chain — explorer: **https://explorer.sepolia.mantle.x
 
 _Verified live: `feeBps()=100`, `InsurancePool.poolBalance()=5000e18` (seeded), agent #1 owned by deployer._
 
+**The full slash→recovery lifecycle was executed on-chain (14 confirmed txs)** — publicly verifiable on the explorer:
+[🩸 slash](https://explorer.sepolia.mantle.xyz/tx/0x2380e4b493ef9d278feddec5653e5305eb9412ccff967b978c5b76d098ad974c) · [💸 insurance payout](https://explorer.sepolia.mantle.xyz/tx/0x46592cdd7dde1326952bb5c36c9781e826bd60eacaa73dab1af2b553faf420e8) · [📈 reputation recovery](https://explorer.sepolia.mantle.xyz/tx/0x3ba6b1ad3d88a5f3f688ed68096577016fbda7796deafc983e63ef6757929eff). Final state: `scoreOf=1000`, `bondOf=500e18`, `version=2`. Reproduce: `make demo-testnet`.
+
 ## Quickstart
 
 ```bash

@@ -57,6 +57,13 @@ Deployer: `0x32914dF1D5a18c72e4ba32d688A11CF308D8BC5D` · explorer: https://expl
 
 Verified live: `feeBps()=100`, `InsurancePool.poolBalance()=5000e18` (seeded), agent #1 owned by deployer.
 
+**Full lifecycle executed on-chain (14 transactions, all confirmed) — the slash→recovery story, publicly verifiable:**
+- 🩸 **Slash** (auto-triggered by the agent's own mandate): https://explorer.sepolia.mantle.xyz/tx/0x2380e4b493ef9d278feddec5653e5305eb9412ccff967b978c5b76d098ad974c
+- 💸 **Insurance payout** (500e18 to the victim): https://explorer.sepolia.mantle.xyz/tx/0x46592cdd7dde1326952bb5c36c9781e826bd60eacaa73dab1af2b553faf420e8
+- 📈 **Reputation recovery**: https://explorer.sepolia.mantle.xyz/tx/0x3ba6b1ad3d88a5f3f688ed68096577016fbda7796deafc983e63ef6757929eff
+
+Reproduce with `make demo-testnet`. Final on-chain state: `scoreOf=1000` (recovered from 0), `bondOf=500e18` (50% slashed), `currentVersion=2` (amended).
+
 ## Honest scope
 Bybit fill proof is a semi-trusted attestation bridge (zkTLS roadmap); claim resolution is optimistic-escrow + multisig (decentralized jurors roadmap); ERC-8004 mocked locally pending the real Mantle registry address. Stated up front — we claim only what's provable.
 

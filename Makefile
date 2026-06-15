@@ -27,6 +27,12 @@ deploy-testnet:      ## deploy to Mantle Sepolia (reads .env: MANTLE_SEPOLIA_RPC
 	forge script script/Deploy.s.sol:DeployScript \
 		--broadcast --rpc-url "$$MANTLE_SEPOLIA_RPC_URL" --private-key "$$DEPLOYER_PRIVATE_KEY" -vv
 
+demo-testnet:        ## run the full lifecycle on Mantle Sepolia (single-actor, reads .env)
+	@set -a; [ -f .env ] && . ./.env; set +a; \
+	case "$$DEPLOYER_PRIVATE_KEY" in *PASTE*|"") echo "ERROR: set DEPLOYER_PRIVATE_KEY in .env first"; exit 1;; esac; \
+	forge script script/DemoSepolia.s.sol:DemoSepoliaScript \
+		--broadcast --rpc-url "$$MANTLE_SEPOLIA_RPC_URL" -vv
+
 ## --- off-chain ---
 runtime:             ## build + run the agent loop (needs runtime/.env — see .env.example)
 	cd runtime && npm install && npm run build && node dist/src/index.js
