@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0f;
+  --panel: #14141c;
+  --accent: #00e5a8;
+  --danger: #ff4d5e;
+  --muted: #6b7280;
+  --text: #e6e6ee;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
