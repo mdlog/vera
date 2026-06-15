@@ -21,9 +21,11 @@ demo-local:          ## run the full on-chain lifecycle (mandate->bond->violate-
 	DEMO=1 forge script script/Demo.s.sol:DemoScript \
 		--broadcast --rpc-url $(ANVIL_RPC) -vv
 
-deploy-testnet:      ## deploy to Mantle Sepolia (needs MANTLE_SEPOLIA_RPC_URL + DEPLOYER_PRIVATE_KEY)
+deploy-testnet:      ## deploy to Mantle Sepolia (reads .env: MANTLE_SEPOLIA_RPC_URL + DEPLOYER_PRIVATE_KEY)
+	@set -a; [ -f .env ] && . ./.env; set +a; \
+	case "$$DEPLOYER_PRIVATE_KEY" in *PASTE*|"") echo "ERROR: set DEPLOYER_PRIVATE_KEY in .env first"; exit 1;; esac; \
 	forge script script/Deploy.s.sol:DeployScript \
-		--broadcast --rpc-url $(MANTLE_SEPOLIA_RPC_URL) --private-key $(DEPLOYER_PRIVATE_KEY) -vv
+		--broadcast --rpc-url "$$MANTLE_SEPOLIA_RPC_URL" --private-key "$$DEPLOYER_PRIVATE_KEY" -vv
 
 ## --- off-chain ---
 runtime:             ## build + run the agent loop (needs runtime/.env — see .env.example)
