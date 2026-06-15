@@ -50,7 +50,7 @@ async function getCommitTimestamp(
     abi: decisionLogAbi,
     functionName: "getCommit",
     args: [commitId],
-  })) as [`0x${string}`, `0x${string}`, bigint, boolean, bigint];
+  })) as [bigint, `0x${string}`, bigint, boolean, bigint];
   return res[4]; // timestamp
 }
 
@@ -81,10 +81,10 @@ async function getRevealDetail(
 }
 
 export function useDashboardData(
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): UseQueryResult<DashboardData> {
   return useQuery({
-    queryKey: ["dashboardData", agentId],
+    queryKey: ["dashboardData", agentId.toString()],
     queryFn: async (): Promise<DashboardData> => {
       const client = getPublicClient();
 
@@ -180,10 +180,11 @@ export function useDashboardData(
         abi: insurancePoolAbi,
         name: "PayoutSent",
       } as never) as AbiEvent;
+      // PayoutSent is indexed by recipient (to), not agentId — query all and
+      // let the timeline pick the first. (One agent in the demo scope.)
       const payoutLogs = (await client.getLogs({
         address: CONTRACTS.insurancePool as Address,
         event: payoutEvent,
-        args: { agentId },
         fromBlock: 0n,
         toBlock: "latest",
       } as never)) as never[];

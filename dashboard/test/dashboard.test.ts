@@ -67,7 +67,7 @@ describe("dashboard composition", () => {
         { agentId: VERA_AGENT_ID, amount: 1000000000000000000n, reasonHash: "0xr", blockNumber: 14n, timestamp: 110n },
       ],
       claimsFiled: [
-        { claimId: 1n, agentId: VERA_AGENT_ID, amount: 800000000000000000n, evidenceHash: "0xe", blockNumber: 15n, timestamp: 120n },
+        { claimId: 1n, agentId: VERA_AGENT_ID, amount: 800000000000000000n, blockNumber: 15n, timestamp: 120n },
       ],
       payouts: [{ claimId: 1n, amount: 800000000000000000n, timestamp: 130n }],
       amendments: [

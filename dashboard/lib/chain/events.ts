@@ -35,7 +35,7 @@ async function logsOf(
 
 export interface CommittedLog {
   commitId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   commitHash: `0x${string}`;
   mandateVersion: bigint;
   blockNumber: bigint;
@@ -43,7 +43,7 @@ export interface CommittedLog {
 
 export async function queryDecisionCommitted(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<CommittedLog[]> {
   const logs = await logsOf(
     client,
@@ -62,14 +62,14 @@ export async function queryDecisionCommitted(
 
 export interface RevealedLog {
   commitId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   thesisHash: `0x${string}`;
   blockNumber: bigint;
 }
 
 export async function queryDecisionRevealed(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<RevealedLog[]> {
   const logs = await logsOf(
     client,
@@ -86,7 +86,7 @@ export async function queryDecisionRevealed(
 }
 
 export interface SlashedLog {
-  agentId: `0x${string}`;
+  agentId: bigint;
   amount: bigint;
   reasonHash: `0x${string}`;
   blockNumber: bigint;
@@ -94,7 +94,7 @@ export interface SlashedLog {
 
 export async function querySlashed(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<SlashedLog[]> {
   const logs = await logsOf(
     client,
@@ -112,15 +112,14 @@ export async function querySlashed(
 
 export interface ClaimFiledLog {
   claimId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   amount: bigint;
-  evidenceHash: `0x${string}`;
   blockNumber: bigint;
 }
 
 export async function queryClaimFiled(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<ClaimFiledLog[]> {
   const logs = await logsOf(
     client,
@@ -130,9 +129,8 @@ export async function queryClaimFiled(
   );
   return (logs as never[]).map((l: any) => ({
     claimId: l.args.claimId,
-    agentId: l.args.agentId,
     amount: l.args.amount,
-    evidenceHash: l.args.evidenceHash,
+    agentId: l.args.agentId,
     blockNumber: l.blockNumber,
   }));
 }
@@ -159,14 +157,14 @@ export async function queryClaimResolved(
 }
 
 export interface ScoreUpdatedLog {
-  agentId: `0x${string}`;
+  agentId: bigint;
   newScore: bigint;
   blockNumber: bigint;
 }
 
 export async function queryScoreUpdated(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<ScoreUpdatedLog[]> {
   const logs = await logsOf(
     client,
@@ -183,14 +181,14 @@ export async function queryScoreUpdated(
 
 export interface ViolationLog {
   commitId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   reasonHash: `0x${string}`;
   blockNumber: bigint;
 }
 
 export async function queryViolationDetected(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<ViolationLog[]> {
   const logs = await logsOf(
     client,
@@ -207,7 +205,7 @@ export async function queryViolationDetected(
 }
 
 export interface AmendedLog {
-  agentId: `0x${string}`;
+  agentId: bigint;
   newVersion: bigint;
   postmortemURI: string;
   blockNumber: bigint;
@@ -215,7 +213,7 @@ export interface AmendedLog {
 
 export async function queryStrategyAmended(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<AmendedLog[]> {
   const logs = await logsOf(
     client,

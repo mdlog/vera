@@ -27,33 +27,33 @@ export interface ScorePoint {
 }
 
 export function useAgentProfile(
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): UseQueryResult<AgentProfileRead> {
   return useQuery({
-    queryKey: ["agentProfile", agentId],
+    queryKey: ["agentProfile", agentId.toString()],
     queryFn: () => readAgentProfile(getPublicClient(), agentId),
   });
 }
 
-export function useScore(agentId: `0x${string}`): UseQueryResult<bigint> {
+export function useScore(agentId: bigint): UseQueryResult<bigint> {
   return useQuery({
-    queryKey: ["score", agentId],
+    queryKey: ["score", agentId.toString()],
     queryFn: () => readScore(getPublicClient(), agentId),
   });
 }
 
-export function useBond(agentId: `0x${string}`): UseQueryResult<bigint> {
+export function useBond(agentId: bigint): UseQueryResult<bigint> {
   return useQuery({
-    queryKey: ["bond", agentId],
+    queryKey: ["bond", agentId.toString()],
     queryFn: () => readBond(getPublicClient(), agentId),
   });
 }
 
 export function useCoverageCap(
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): UseQueryResult<bigint> {
   return useQuery({
-    queryKey: ["coverageCap", agentId],
+    queryKey: ["coverageCap", agentId.toString()],
     queryFn: () => readCoverageCap(getPublicClient(), agentId),
   });
 }
@@ -66,10 +66,10 @@ export function usePoolBalance(): UseQueryResult<bigint> {
 }
 
 export function useScoreHistory(
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): UseQueryResult<ScorePoint[]> {
   return useQuery({
-    queryKey: ["scoreHistory", agentId],
+    queryKey: ["scoreHistory", agentId.toString()],
     queryFn: async () => {
       const logs = await queryScoreUpdated(getPublicClient(), agentId);
       return logs
@@ -80,30 +80,30 @@ export function useScoreHistory(
   });
 }
 
-export function useCommitted(agentId: `0x${string}`) {
+export function useCommitted(agentId: bigint) {
   return useQuery({
-    queryKey: ["committed", agentId],
+    queryKey: ["committed", agentId.toString()],
     queryFn: () => queryDecisionCommitted(getPublicClient(), agentId),
   });
 }
 
-export function useRevealed(agentId: `0x${string}`) {
+export function useRevealed(agentId: bigint) {
   return useQuery({
-    queryKey: ["revealed", agentId],
+    queryKey: ["revealed", agentId.toString()],
     queryFn: () => queryDecisionRevealed(getPublicClient(), agentId),
   });
 }
 
-export function useSlashed(agentId: `0x${string}`) {
+export function useSlashed(agentId: bigint) {
   return useQuery({
-    queryKey: ["slashed", agentId],
+    queryKey: ["slashed", agentId.toString()],
     queryFn: () => querySlashed(getPublicClient(), agentId),
   });
 }
 
-export function useClaimsFiled(agentId: `0x${string}`) {
+export function useClaimsFiled(agentId: bigint) {
   return useQuery({
-    queryKey: ["claimsFiled", agentId],
+    queryKey: ["claimsFiled", agentId.toString()],
     queryFn: () => queryClaimFiled(getPublicClient(), agentId),
   });
 }
@@ -115,16 +115,16 @@ export function useClaimsResolved() {
   });
 }
 
-export function useViolations(agentId: `0x${string}`) {
+export function useViolations(agentId: bigint) {
   return useQuery({
-    queryKey: ["violations", agentId],
+    queryKey: ["violations", agentId.toString()],
     queryFn: () => queryViolationDetected(getPublicClient(), agentId),
   });
 }
 
-export function useAmendments(agentId: `0x${string}`) {
+export function useAmendments(agentId: bigint) {
   return useQuery({
-    queryKey: ["amendments", agentId],
+    queryKey: ["amendments", agentId.toString()],
     queryFn: () => queryStrategyAmended(getPublicClient(), agentId),
   });
 }

@@ -17,7 +17,7 @@ export interface AgentProfileRead {
 
 export async function readAgentProfile(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<AgentProfileRead> {
   const res = (await client.readContract({
     address: CONTRACTS.registry as Address,
@@ -36,7 +36,7 @@ export async function readAgentProfile(
 
 export async function readScore(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<bigint> {
   return (await client.readContract({
     address: CONTRACTS.reputationOracle as Address,
@@ -48,7 +48,7 @@ export async function readScore(
 
 export async function readBond(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<bigint> {
   return (await client.readContract({
     address: CONTRACTS.bondVault as Address,
@@ -60,7 +60,7 @@ export async function readBond(
 
 export async function readCoverageCap(
   client: PublicClient,
-  agentId: `0x${string}`,
+  agentId: bigint,
 ): Promise<bigint> {
   return (await client.readContract({
     address: CONTRACTS.insurancePool as Address,

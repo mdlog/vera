@@ -14,8 +14,9 @@ import {
 } from "@/lib/fixtures";
 
 describe("fixtures", () => {
-  it("exposes a 32-byte VERA agent id", () => {
-    expect(VERA_AGENT_ID).toMatch(/^0x[0-9a-fA-F]{64}$/);
+  it("exposes a uint256 VERA agent id", () => {
+    expect(VERA_AGENT_ID).toBeTypeOf("bigint");
+    expect(VERA_AGENT_ID).toBe(1n);
   });
 
   it("agent profile has bond, score, coverage, identity", () => {

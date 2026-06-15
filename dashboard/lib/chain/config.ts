@@ -1,8 +1,9 @@
 import { defineChain } from "viem";
 
-// Mantle Sepolia testnet (chain id 5003). RPC overridable via env for the live seam.
+// Mantle Sepolia testnet (chain id 5003). RPC + chain id overridable via env for
+// the live seam (e.g. set NEXT_PUBLIC_CHAIN_ID=31337 to point at a local anvil).
 export const mantleTestnet = defineChain({
-  id: 5003,
+  id: Number(process.env.NEXT_PUBLIC_CHAIN_ID ?? 5003),
   name: "Mantle Sepolia Testnet",
   nativeCurrency: { name: "Mantle", symbol: "MNT", decimals: 18 },
   rpcUrls: {

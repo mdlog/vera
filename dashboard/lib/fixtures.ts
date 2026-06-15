@@ -1,7 +1,7 @@
 import type { Address } from "@/lib/chain/config";
 
-export const VERA_AGENT_ID =
-  "0x7665726100000000000000000000000000000000000000000000000000000000" as `0x${string}`;
+// Demo agent id is a uint256 (matches the on-chain ERC-8004 identity id).
+export const VERA_AGENT_ID = 1n;
 
 const BTC =
   "0x4254430000000000000000000000000000000000000000000000000000000000" as `0x${string}`;
@@ -35,7 +35,7 @@ export interface Decision {
 
 export interface DecisionEntry {
   commitId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   mandateVersion: bigint;
   timestamp: bigint;
   revealed: boolean;
@@ -112,7 +112,7 @@ export const mockScoreHistory: ScorePoint[] = [
 
 // --- Slash events ---
 export interface SlashEvent {
-  agentId: `0x${string}`;
+  agentId: bigint;
   amount: bigint;
   reasonHash: `0x${string}`;
   timestamp: bigint;
@@ -131,7 +131,7 @@ export const mockSlashEvents: SlashEvent[] = [
 // --- Claims ---
 export interface ClaimEvent {
   claimId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   amount: bigint;
   approved: boolean;
   paid: boolean;
@@ -152,7 +152,7 @@ export const mockClaims: ClaimEvent[] = [
 // --- Violations ---
 export interface ViolationEvent {
   commitId: bigint;
-  agentId: `0x${string}`;
+  agentId: bigint;
   reasonHash: `0x${string}`;
   timestamp: bigint;
 }
@@ -169,7 +169,7 @@ export const mockViolations: ViolationEvent[] = [
 
 // --- Strategy amendments ---
 export interface AmendmentEvent {
-  agentId: `0x${string}`;
+  agentId: bigint;
   newVersion: bigint;
   postmortemURI: string;
   timestamp: bigint;
